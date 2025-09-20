@@ -22,7 +22,7 @@ to_explore = [(0, 0)]
 
 directions = [(-1,0), (1,0), (0,-1), (0,1)]
 
-def dikstra(maze, start, end):
+def dijkstra(maze, start, end):
     while to_explore:
         a, b = to_explore.pop(0)
 
@@ -45,7 +45,7 @@ def dikstra(maze, start, end):
                         parent[nr][nc] = (a, b)
                         to_explore.append((nr, nc))
 
-dikstra(maze, start, end)
+dijkstra(maze, start, end)
 
 # Reconstruct path
 path = []
@@ -54,14 +54,14 @@ while curr is not None:
     path.append(curr)
     curr = parent[curr[0]][curr[1]]
 
-path.reverse()  # now path is from start -> end
+path.reverse()
 
-# Print the path
+
 print("Shortest path:", path)
 
-maze_path = [row[:] for row in maze]  # copy original maze
+maze_path = [row[:] for row in maze]
 for r, c in path:
-    maze_path[r][c] = '*'  # mark path
+    maze_path[r][c] = '*'
 
 for row in maze_path:
     print(row)
